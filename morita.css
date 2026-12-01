@@ -22,6 +22,9 @@
   --morado:        #774987;
   --morado-oscuro: #5C346C;
   --morado-tenue:  #EADDF2;
+  /* Dorado suave: SOLO los destellos del marco del hero (excepción explícita del usuario).
+     No usar como color de identidad ni reintroducir el viejo #C69A3B. */
+  --dorado:        #E9B44C;
 
   /* Secundario — negro suave (lectura) */
   --tinta:        #16131A;
@@ -31,9 +34,7 @@
 
   /* Pie (negro malva) */
   --pie-fondo:  #1B1620;
-  --pie-texto:  #EDE6F2;
   --pie-suave:  #A79BB4;
-  --pie-copy:   #8A7F96;
 
   /* WhatsApp (se mantiene) */
   --wa:         #25D366;
@@ -94,18 +95,6 @@ p{ margin: 0 0 1em; }
   text-transform: uppercase;
   color: var(--morado);
   margin: 0 0 .75rem;
-}
-
-
-.acento{ color: var(--morado); position: relative; white-space: nowrap; }
-.acento::after{
-  content: "";
-  position: absolute;
-  left: 0; right: 0; bottom: -.12em;
-  height: .32em;
-  background: linear-gradient(90deg, var(--lavanda-claro), rgba(220,194,230,0));
-  border-radius: 999px;
-  z-index: -1;
 }
 
 /* ---------------- Botones ---------------- */
@@ -221,14 +210,18 @@ p{ margin: 0 0 1em; }
 
 /* ---------------- Hero ---------------- */
 .hero{
-  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 4.5vw, 3.25rem) 0 clamp(2rem, 6.5vw, 5rem);
   overflow-x: clip;
 }
 .hero-grid{
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: center;
+  align-items: start;
 }
+/* El texto se centra vertical respecto a la tarjeta; la tarjeta manda
+   (si en pantallas estrechas el texto es más alto, la imagen no se mueve) */
+.hero-texto{ align-self: center; }
 .hero-texto h1{
   font-size: clamp(2.3rem, 7vw, 4rem);
   margin-bottom: .4em;
@@ -239,28 +232,19 @@ p{ margin: 0 0 1em; }
   max-width: 34rem;
   margin-bottom: 1.6rem;
 }
-.hero-acciones{ display: flex; flex-wrap: wrap; gap: .8rem; }
-.hero-badges{
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.6rem 0 0;
-}
-.hero-badges li{
-  font-size: .78rem;
-  font-weight: 500;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--morado);
-  background: var(--lavanda-tenue);
-  border: 1px solid var(--lavanda-claro);
-  padding: .35rem .8rem;
-  border-radius: 999px;
+.hero-acciones{ display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .4rem; }
+
+/* Logo del hero: directo sobre el crema, sin tarjeta ni sombra */
+.hero-logo{
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 0 clamp(1.25rem, 3vw, 1.75rem);
 }
 
-/* Visual del hero */
+/* Visual del hero: tarjeta-marco con hueco de foto 3:4 */
 .hero-visual{ position: relative; }
 .marco{
   position: relative;
@@ -273,30 +257,93 @@ p{ margin: 0 0 1em; }
   transition: transform .3s ease;
 }
 .marco:hover{ transform: rotate(0deg) translateY(-4px); }
-.hero-logo{
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  object-fit: contain;
-  padding: clamp(.75rem, 3vw, 2rem);
+/* Franja inferior tipo Polaroid: la foto arriba, el "mentón" blanco con la leyenda */
+.hero-marco{
+  margin: 0 auto;
+  max-width: 420px;
+  padding-bottom: clamp(44px, 11vw, 58px);
 }
-.chips{
+/* Leyenda escrita a mano en la franja */
+.marco-leyenda{
   position: absolute;
-  font-size: .75rem;
+  left: 14px;
+  right: 14px;
+  bottom: clamp(11px, 2.7vw, 15px);
+  margin: 0;
+  font-family: var(--fuente-tit);
+  font-size: clamp(.82rem, 2vw, .95rem);
   font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  background: var(--papel);
-  border: 1px solid var(--borde);
-  color: var(--tinta);
-  padding: .4rem .8rem;
-  border-radius: 999px;
-  box-shadow: var(--sombra-suave);
+  font-style: italic;
+  text-align: center;
+  color: var(--morado);
+  transform: rotate(-1deg);
+  letter-spacing: .01em;
 }
-.chip-1{ top: -14px; left: 8%;  background: var(--tinta); color: var(--claro-2); border-color: var(--tinta); }
-.chip-2{ bottom: -16px; right: 10%; }
-.chip-3{ top: 42%; right: -18px; color: var(--morado); border-color: var(--morado-tenue); background: var(--morado-tenue); }
+/* Cinta washi: tira lavanda semitransparente atravesando el borde superior */
+.hero-marco::before{
+  content:"";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 148px;
+  height: 36px;
+  transform: translateX(-50%) rotate(-3.5deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 7px, rgba(255,255,255,0) 7px 14px),
+    linear-gradient(180deg, rgba(200,163,211,.82), rgba(119,73,135,.66));
+  border-radius: 3px;
+  box-shadow: 0 3px 8px rgba(22,19,26,.14);
+  z-index: 2;
+  pointer-events: none;
+}
+.marco .hero-foto{
+  aspect-ratio: 3 / 4;
+  border-radius: 16px;
+}
+/* Esquineras de foto: triángulos de papel en las 4 esquinas del hueco (look álbum) */
+.marco .hero-foto::before{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom right, rgba(200,163,211,.62) 0 20px, transparent 20px) top left / 51% 51% no-repeat,
+    linear-gradient(to bottom left,  rgba(200,163,211,.62) 0 20px, transparent 20px) top right / 51% 51% no-repeat,
+    linear-gradient(to top right,    rgba(200,163,211,.62) 0 20px, transparent 20px) bottom left / 51% 51% no-repeat,
+    linear-gradient(to top left,     rgba(200,163,211,.62) 0 20px, transparent 20px) bottom right / 51% 51% no-repeat;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Costura interior: puntadas dashed alrededor de la foto (arte manual) */
+.marco .hero-foto::after{
+  content:"";
+  position: absolute;
+  inset: 8px;
+  border: 2px dashed rgba(119, 73, 135, .35);
+  border-radius: 10px;
+  pointer-events: none;
+}
+/* Destellos dorados (SVG inline en el HTML): racimo sobre la esquina superior izquierda.
+   El usuario pidió expresamente este dorado suave aquí; no lleva oro el resto de la marca. */
+.marco-destellos{
+  position: absolute;
+  top: -20px;
+  left: -18px;
+  width: 64px;
+  height: 64px;
+  z-index: 3;
+  pointer-events: none;
+  color: var(--dorado);
+  filter: drop-shadow(0 3px 8px rgba(233, 180, 76, .45));
+}
+.marco-destellos svg{
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+.marco-destellos .d1{ width: 30px; height: 30px; left: 16px; top: 14px; transform: rotate(-12deg); }
+.marco-destellos .d2{ width: 18px; height: 18px; left: 48px; top: 2px;  transform: rotate(20deg);  opacity: .92; }
+.marco-destellos .d3{ width: 12px; height: 12px; left: 0;    top: 46px; transform: rotate(6deg);   opacity: .85; }
 
 /* ---------------- Placeholders de producto (hueco de foto) ---------------- */
 .ph{
@@ -610,8 +657,16 @@ p{ margin: 0 0 1em; }
   padding: 0 clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
 }
 
-/* ---------------- Pieza destacada ---------------- */
-@media (min-width: 720px){
+/* ---------------- Pieza destacada ----------------
+   Cada bloque tiene 3 piezas: en pantallas anchas la destacada
+   ocupa 2 de las 4 columnas y las 3 caben en una sola fila.
+   Por debajo de 1160px la destacada se ve como una tarjeta
+   normal (3 iguales por fila) para que la sección no se alargue. */
+@media (min-width: 1160px){
+  #foto .grid-catalogo,
+  #regalos .grid-catalogo{
+    grid-template-columns: repeat(4, 1fr);
+  }
   .producto-destacado{
     grid-column: span 2;
     display: grid;
@@ -635,9 +690,10 @@ p{ margin: 0 0 1em; }
   border-top: 1px solid var(--borde);
   border-bottom: 1px solid var(--borde);
 }
-.nfc-grid{ display: grid; gap: clamp(2rem, 5vw, 3.25rem); align-items: start; }
+.nfc-grid{ display: grid; gap: clamp(2rem, 5vw, 3.25rem); align-items: stretch; }
 .nfc-badge{
   display: inline-block;
+  align-self: flex-start;
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .12em;
@@ -650,7 +706,9 @@ p{ margin: 0 0 1em; }
   margin-bottom: 1rem;
   box-shadow: var(--sombra-suave);
 }
+.nfc-texto{ display: flex; flex-direction: column; }
 .nfc-texto h2{ font-size: clamp(1.8rem, 5vw, 2.6rem); }
+.nfc-texto .btn{ align-self: center; margin-top: auto; }
 .nfc-intro{ color: var(--tinta-suave); max-width: 34rem; }
 
 .pasos{
@@ -658,7 +716,7 @@ p{ margin: 0 0 1em; }
   margin: 1.75rem 0 2rem;
   padding: 0;
   display: grid;
-  gap: 1.1rem;
+  gap: 1.35rem;
 }
 .pasos li{
   display: grid;
@@ -686,25 +744,25 @@ p{ margin: 0 0 1em; }
 }
 .pasos p{ margin: 0; font-size: .88rem; color: var(--tinta-suave); }
 
-.nfc-lista{ display: grid; gap: .8rem; }
+.nfc-lista{ display: grid; gap: .62rem; }
 .nfc-grupo{
-  margin: .4rem 0 0;
+  margin: .25rem 0 0;
   font-size: .74rem;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--morado);
 }
-.nfc-grupo:not(:first-child){ margin-top: 1.1rem; }
+.nfc-grupo:not(:first-child){ margin-top: .85rem; }
 .nfc-item{
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 1rem;
+  gap: .85rem;
   align-items: center;
   background: var(--papel);
   border: 1px solid var(--borde);
-  border-radius: 16px;
-  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  padding: .78rem 1rem;
   box-shadow: var(--sombra-suave);
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
@@ -714,18 +772,18 @@ p{ margin: 0 0 1em; }
   box-shadow: var(--sombra-card);
 }
 .nfc-ico{
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   display: grid;
   place-items: center;
   background: var(--lavanda-tenue);
   border: 1px solid var(--lavanda-claro);
   color: var(--morado-oscuro);
 }
-.nfc-ico svg{ width: 22px; height: 22px; }
+.nfc-ico svg{ width: 20px; height: 20px; }
 .nfc-item h3{ font-size: 1.02rem; margin-bottom: .15em; }
-.nfc-item p{ margin: 0; font-size: .85rem; color: var(--tinta-suave); }
+.nfc-item p{ margin: 0; font-size: .85rem; line-height: 1.5; color: var(--tinta-suave); }
 .nfc-ir{
   display: inline-flex;
   align-items: center;
@@ -807,44 +865,132 @@ p{ margin: 0 0 1em; }
 .cierre-card p{ color: var(--tinta-suave); max-width: 32rem; margin-inline: auto; }
 .cierre-card .btn{ margin-top: .75rem; }
 
-/* ---------------- Footer ---------------- */
+/* ---------------- Footer ----------------
+   Barra mínima de una fila: copyright a la izquierda, botones al
+   centro (Inicio + Dr.Code) y la marca a la derecha. Sin tagline ni
+   enlaces de sección. El padding inferior no reserva espacio para el
+   botón flotante: morita.js lo oculta al entrar el pie en pantalla. */
 .pie{
   background: var(--pie-fondo);
   color: var(--lavanda-tenue);
-  padding: clamp(2rem, 5vw, 3rem) 0 7rem;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) 0;
+  border-top: 1px solid rgba(200, 163, 211, .18);
 }
 .pie-inner{
   display: grid;
-  gap: 1.5rem;
+  gap: .8rem;
+  justify-items: center;
   text-align: center;
 }
+.pie-marca{ margin: 0; }
 .pie-logo{
   display: flex;
   align-items: center;
-  gap: .55rem;
+  gap: .5rem;
   font-family: var(--fuente-tit);
   font-weight: 700;
-  font-size: 1.4rem;
-  margin: 0 0 .3rem;
-  color: var(--pie-texto);
+  font-size: 1.35rem;
+  margin: 0;
+  color: var(--lavanda);
 }
 .pie-ico{
   display: block;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 9px;
   object-fit: cover;
 }
-.pie-tag{ margin: 0; font-size: .9rem; color: var(--pie-suave); }
-.pie-nav{ display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.25rem; }
-.pie-nav a{
-  font-size: .9rem;
-  text-decoration: none;
-  color: var(--lavanda-claro);
-  padding: .3rem 0;
+.pie-estrella{
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  fill: var(--dorado);
+  filter: drop-shadow(0 0 6px rgba(233, 180, 76, .5));
 }
-.pie-nav a:hover{ color: var(--pie-texto); text-decoration: underline; }
-.pie-copy{ margin: 0; font-size: .8rem; color: var(--pie-copy); }
+.pie-estrella-chica{
+  width: 10px;
+  height: 10px;
+  margin-right: .2rem;
+  filter: drop-shadow(0 0 4px rgba(233, 180, 76, .4));
+}
+.pie-nav{ display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.pie-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .38rem .9rem;
+  border: 1px solid rgba(200, 163, 211, .35);
+  border-radius: 999px;
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: var(--lavanda);
+  text-decoration: none;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.pie-btn:hover,
+.pie-btn:focus-visible{
+  color: var(--lavanda-tenue);
+  border-color: var(--lavanda);
+  background: rgba(200, 163, 211, .12);
+}
+.pie-btn:focus-visible{ outline-color: var(--lavanda-claro); }
+.pie-btn-ico{ width: 13px; height: 13px; flex-shrink: 0; }
+/* Dr.Code: en puntero fino la etiqueta cambia en hover sin mover el
+   layout (las dos van apiladas en la misma celda). En táctil solo se
+   muestra "Dr.Code" y el botón queda ajustado. */
+.pie-btn-hover{ display: none; }
+@media (hover: hover) and (pointer: fine){
+  .pie-btn-servicios{ display: inline-grid; }
+  .pie-btn-servicios > span{
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pie-btn-def,
+  .pie-btn-hover{ transition: opacity .18s ease, visibility .18s ease; }
+  .pie-btn-hover{ display: inline-flex; opacity: 0; visibility: hidden; }
+  .pie-btn-servicios:hover .pie-btn-def,
+  .pie-btn-servicios:focus-visible .pie-btn-def{ opacity: 0; visibility: hidden; }
+  .pie-btn-servicios:hover .pie-btn-hover,
+  .pie-btn-servicios:focus-visible .pie-btn-hover{ opacity: 1; visibility: visible; }
+}
+.pie-copy{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .2rem;
+  margin: 0;
+  font-size: .78rem;
+  color: var(--pie-suave);
+}
+
+/* Tablet: marca + botones arriba, copyright debajo a la derecha */
+@media (min-width: 760px){
+  .pie-inner{
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: .7rem;
+    justify-items: start;
+    text-align: left;
+  }
+  .pie-marca{ grid-column: 1; grid-row: 1; justify-self: start; }
+  .pie-nav{ grid-column: 2; grid-row: 1; justify-self: end; }
+  .pie-copy{ grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+}
+
+/* Escritorio: una sola fila (copyright · botones · marca) */
+@media (min-width: 1160px){
+  .pie-inner{
+    grid-template-columns: 1fr auto 1fr;
+    justify-items: stretch;
+  }
+  .pie-marca{ grid-column: 3; justify-self: end; }
+  .pie-nav{ grid-column: 2; justify-self: center; }
+  .pie-copy{ grid-column: 1; grid-row: 1; justify-self: start; }
+}
 
 /* ---------------- Botón flotante WhatsApp ---------------- */
 .wa-fab{
@@ -876,7 +1022,7 @@ p{ margin: 0 0 1em; }
 
 /* Tablet */
 @media (min-width: 720px){
-  .hero-grid{ grid-template-columns: 1.05fr .95fr; }
+
   .mosaico{ grid-template-columns: repeat(4, 1fr); grid-auto-rows: 165px; gap: 14px; }
   .mosaico figure .ph{ min-height: 0; }
   .mosaico .m1{ grid-column: span 2; grid-row: span 2; }
@@ -885,17 +1031,12 @@ p{ margin: 0 0 1em; }
   .mosaico .m4{ grid-column: span 1; }
   .mosaico .m5{ grid-column: span 2; }
   .mosaico .m6{ grid-column: span 2; }
-  .pie-inner{ grid-template-columns: 1.2fr 1fr; text-align: left; align-items: start; }
-  .pie-nav{ justify-content: flex-end; }
-  .pie-copy{ grid-column: 1 / -1; }
 }
 
 /* Escritorio */
 @media (min-width: 960px){
-  .hero{ padding-top: clamp(3.5rem, 6vw, 5.5rem); }
+  .hero{ padding-top: clamp(1rem, 2vw, 1.75rem); }
   .mosaico{ grid-auto-rows: 185px; }
-  .pie-inner{ grid-template-columns: 1.2fr 1fr auto; text-align: left; }
-  .pie-copy{ grid-column: auto; text-align: right; align-self: center; }
 }
 
 /* Móvil: menú hamburguesa */
@@ -923,13 +1064,12 @@ p{ margin: 0 0 1em; }
   .cabecera-inner{ position: relative; }
   .logo img{ height: 40px; }
 
+  /* Hero en móvil: una columna (logo, texto y tarjeta apilados) */
+  .hero-grid{ grid-template-columns: 1fr; }
+  .hero-contenido h1,
   .hero-texto h1{ font-size: clamp(2.15rem, 9vw, 3rem); }
   .hero-acciones .btn{ flex: 1 1 100%; }
-  .hero-badges li{ font-size: .7rem; }
-
-  /* Etiquetas del marco: dentro del borde en pantallas chicas */
-  .chip-3{ right: 6px; }
-
+  .hero-marco{ max-width: 340px; }
   .crowd-card{ flex-direction: column; text-align: center; align-items: center; }
   .crowd-glitter{ display: none; }
 

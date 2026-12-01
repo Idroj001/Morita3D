@@ -54,7 +54,7 @@
 
   /* ---------- Catálogo: acordeón clásico ----------
      Un solo contenedor, una sola línea abierta: la primera
-     (Litofanías) al cargar; al abrir otra se cierra la anterior.    */
+     (Con tu foto) al cargar; al abrir otra se cierra la anterior.    */
   var bloques = Array.prototype.slice.call(document.querySelectorAll('.cat-bloque'));
 
   var abrirSolo = function (destino) {
