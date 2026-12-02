@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://idroj001.github.io/Morita3D/sitemap.xml

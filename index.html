@@ -3,20 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Morita · Litofanías, portaretratos y adornos impresos en 3D</title>
-  <meta name="description" content="Litofanías con tu foto, portaretratos personalizados, mini álbum llavero, adornos navideños y plantillas para pintar. Publicidad NFC y QR para tu negocio. Pide por WhatsApp.">
+  <title>Morita3D · Impresión 3D y regalos personalizados en Quito</title>
+  <meta name="description" content="Litofanías con tu foto, portaretratos, llaveros y adornos 3D personalizados en Quito. Publicidad NFC y QR para negocios. Pide por WhatsApp.">
   <meta name="theme-color" content="#C8A3D3">
-  <meta property="og:title" content="Morita · Ilumina tus ideas">
-  <meta property="og:description" content="Litofanías, portaretratos y adornos impresos en 3D, más publicidad NFC y QR. Hecho a mano, capa por capa.">
+  <link rel="canonical" href="https://idroj001.github.io/Morita3D/">
+  <meta property="og:title" content="Morita3D · Impresión 3D y regalos personalizados en Quito">
+  <meta property="og:description" content="Litofanías con tu foto, portaretratos, llaveros y adornos 3D personalizados en Quito. Publicidad NFC y QR para negocios. Pide por WhatsApp.">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Morita · Impresión 3D">
-  <meta property="og:image" content="Morita3D.jpg">
+  <meta property="og:url" content="https://idroj001.github.io/Morita3D/">
+  <meta property="og:site_name" content="Morita3D">
+  <meta property="og:locale" content="es_EC">
+  <meta property="og:image" content="https://idroj001.github.io/Morita3D/Morita3D.jpg">
   <meta property="og:image:width" content="1024">
   <meta property="og:image:height" content="1024">
-  <meta property="og:image:alt" content="Logo de Morita · Impresión 3D">
+  <meta property="og:image:alt" content="Morita3D · Impresión 3D en Quito">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="Morita3D.jpg">
-  <!-- TODO despliegue: añadir <link rel="canonical">, og:url y sitemap.xml cuando exista la URL definitiva -->
+  <meta name="twitter:title" content="Morita3D · Impresión 3D y regalos personalizados en Quito">
+  <meta name="twitter:description" content="Litofanías con tu foto, portaretratos, llaveros y adornos 3D personalizados en Quito. Publicidad NFC y QR para negocios. Pide por WhatsApp.">
+  <meta name="twitter:image" content="https://idroj001.github.io/Morita3D/Morita3D.jpg">
   <link rel="icon" type="image/jpeg" href="morita-icono.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,12 +32,27 @@
     "@graph": [
       {
         "@type": "LocalBusiness",
-        "@id": "#morita",
-        "name": "Morita · Impresión 3D",
-        "description": "Piezas únicas impresas en 3D capa por capa: lámparas litofanía con tu foto, portaretratos personalizados, adornos navideños, llaveros, plantillas para pintar y publicidad con NFC y QR para negocios.",
-        "image": "Morita3D.jpg",
+        "@id": "https://idroj001.github.io/Morita3D/#morita",
+        "name": "Morita3D",
+        "alternateName": "Morita",
+        "slogan": "Ilumina tus ideas",
+        "description": "Piezas únicas impresas en 3D capa por capa: litofanías con tu foto, portaretratos, adornos navideños, llaveros, plantillas para pintar y publicidad NFC y QR para negocios.",
+        "url": "https://idroj001.github.io/Morita3D/",
+        "image": "https://idroj001.github.io/Morita3D/Morita3D.jpg",
         "telephone": "+593999806465",
         "priceRange": "$$",
+        "currenciesAccepted": "USD",
+        "knowsLanguage": "es",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Quito",
+          "addressRegion": "Pichincha",
+          "addressCountry": "EC"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Quito"
+        },
         "contactPoint": {
           "@type": "ContactPoint",
           "telephone": "+593999806465",
@@ -62,10 +81,18 @@
           },
           {
             "@type": "Question",
-            "name": "¿Hacen envíos?",
+            "name": "¿Hacen envíos en Quito?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Coordinamos entrega o envío según tu ciudad. Escríbenos por WhatsApp y te contamos las opciones disponibles para tu caso."
+              "text": "Por ahora entregamos únicamente en Quito capital: coordinamos sector, día y forma de entrega por WhatsApp. No hacemos envíos fuera de la ciudad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde queda el taller?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Quito. Trabajamos por pedido y coordinamos la entrega en la ciudad."
             }
           },
           {
@@ -103,7 +130,7 @@
   <header class="cabecera" id="cabecera">
     <div class="contenedor cabecera-inner">
       <a class="logo" href="#inicio">
-        <img src="Morita3D.svg" alt="Morita · Impresión 3D" width="780" height="659" fetchpriority="high">
+        <img src="Morita3D.svg" alt="Morita3D · Impresión 3D en Quito" width="780" height="659" fetchpriority="high">
       </a>
 
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navPrinc" aria-label="Abrir menú">
@@ -126,10 +153,10 @@
     <section class="hero" id="inicio">
       <div class="contenedor hero-grid">
         <div class="hero-texto">
-          <img class="hero-logo" src="Morita3D.svg" alt="Morita 3D" width="780" height="659" decoding="async" fetchpriority="high">
+          <img class="hero-logo" src="Morita3D.svg" alt="Morita3D · Impresión 3D en Quito" width="780" height="659" decoding="async" fetchpriority="high">
           <h1>Ilumina tus ideas</h1>
           <p class="sub">
-            Litofanías, portaretratos y adornos personalizados, impresos capa por capa en 3D.
+            Litofanías, portaretratos y adornos personalizados, impresos en 3D capa por capa en Quito.
           </p>
           <div class="hero-acciones">
             <a class="btn btn-principal" href="#catalogo">Ver catálogo</a>
@@ -174,7 +201,7 @@
         <header class="seccion-cab">
           <p class="eyebrow">Detrás de cámaras</p>
           <h2>Nuestro taller</h2>
-          <p class="seccion-sub">Un vistazo a cómo nacen las piezas: la imprenta trabajando, los filamentos y los resultados finales.</p>
+          <p class="seccion-sub">Un vistazo a cómo nacen las piezas en nuestro taller de Quito: la imprenta trabajando, los filamentos y los resultados finales.</p>
         </header>
 
         <div class="mosaico">
@@ -430,7 +457,7 @@
         <div class="nfc-texto">
           <span class="nfc-badge">Nuevo · para negocios</span>
           <h2>Publicidad con NFC y QR</h2>
-          <p class="nfc-intro">Un toque o un escaneo: el cliente acerca su celular a tu tarjeta, etiqueta o QR y se abre tu WhatsApp, tu catálogo o tu menú. Sin apps, sin buscar, sin teclear.</p>
+          <p class="nfc-intro">Un toque o un escaneo: el cliente acerca su celular a tu tarjeta, etiqueta o QR y se abre tu WhatsApp, tu catálogo o tu menú. Sin apps, sin buscar, sin teclear. Ideal para negocios de Quito.</p>
 
           <ol class="pasos">
             <li>
@@ -556,10 +583,18 @@
 
           <details class="faq-item">
             <summary>
-              <span>¿Hacen envíos?</span>
+              <span>¿Hacen envíos en Quito?</span>
               <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-            <p>Coordinamos entrega o envío según tu ciudad. Escríbenos por WhatsApp y te contamos las opciones disponibles para tu caso.</p>
+            <p>Por ahora entregamos únicamente en Quito capital: coordinamos sector, día y forma de entrega por WhatsApp. No hacemos envíos fuera de la ciudad.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Dónde queda el taller?</span>
+              <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <p>En Quito. Trabajamos por pedido y coordinamos la entrega en la ciudad.</p>
           </details>
 
           <details class="faq-item">
@@ -578,7 +613,7 @@
       <div class="contenedor cierre-card">
         <p class="eyebrow">Pedidos por WhatsApp</p>
         <h2>¿Listo para iluminar tu Navidad?</h2>
-        <p>Cuéntanos qué pieza quieres, si lleva nombre o tu foto, y te respondemos con gusto. Envíos y entregas según coordinemos.</p>
+        <p>Cuéntanos qué pieza quieres, si lleva nombre o tu foto, y te respondemos con gusto. Entregas en Quito capital, coordinadas por WhatsApp.</p>
         <a class="btn btn-wa btn-grande" href="https://wa.me/593999806465?text=Hola%20Morita%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Escribir a Morita3D</a>
       </div>
     </section>
@@ -599,7 +634,7 @@
           <span class="pie-btn-hover" aria-hidden="true">Servicios digitales</span>
         </a>
       </nav>
-      <p class="pie-copy"><svg class="pie-estrella pie-estrella-chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.4 4.6 9.3 10 10-5.4.7-9.3 4.6-10 10-.7-5.4-4.6-9.3-10-10 5.4-.7 9.3-4.6 10-10z"/></svg>© <span id="anio">2026</span> Morita3D · Derechos reservados</p>
+      <p class="pie-copy"><svg class="pie-estrella pie-estrella-chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.7 5.4 4.6 9.3 10 10-5.4.7-9.3 4.6-10 10-.7-5.4-4.6-9.3-10-10 5.4-.7 9.3-4.6 10-10z"/></svg>© <span id="anio">2026</span> Morita3D · Quito · Derechos reservados</p>
     </div>
   </footer>
 
