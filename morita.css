@@ -458,6 +458,73 @@ p{ margin: 0 0 1em; }
 .mosaico .m1{ grid-column: span 2; }
 .mosaico .m1 .ph{ min-height: 230px; }
 
+/* Carrusel del taller: fotos colgadas de una cuerda */
+.carruel{
+  grid-column: span 2;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--borde);
+  background: var(--papel);
+  padding: 24px 16px 14px;
+}
+.carruel::before{
+  content: "";
+  position: absolute;
+  top: 16px; left: 10px; right: 10px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--lavanda) 6%, var(--morado) 50%, var(--lavanda) 94%, transparent);
+  opacity: .8;
+  box-shadow: 0 1px 2px rgba(22,19,26,.12);
+}
+.carruel-pista{
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  transition: transform .7s cubic-bezier(.22,.61,.36,1);
+  will-change: transform;
+}
+.carruel-slide{
+  position: relative;
+  flex: 0 0 calc((100% - 28px) / 3);
+  padding-top: 8px;
+}
+.carruel-pinza{
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 15px;
+  height: 26px;
+  transform: translateX(-50%);
+  color: var(--morado);
+  filter: drop-shadow(0 2px 2px rgba(22,19,26,.18));
+  z-index: 1;
+}
+.carruel-pinza svg{ width: 100%; height: 100%; }
+.carruel-slide .ph{
+  height: 100%;
+  min-height: 118px;
+  aspect-ratio: auto;
+  padding: .55rem .4rem;
+  border-radius: 10px;
+}
+.carruel-slide .ph .ico svg{
+  width: clamp(1.5rem, 3vw, 2.1rem);
+  height: clamp(1.5rem, 3vw, 2.1rem);
+}
+.carruel-slide .ph-label{
+  font-size: .58rem;
+  letter-spacing: .12em;
+}
+
+@media (max-width: 959px){
+  .carruel-slide{ flex: 0 0 calc((100% - 14px) / 2); }
+}
+
 /* ---------------- Catálogo ---------------- */
 .catalogo{ padding: clamp(2.5rem, 6vw, 4rem) 0; }
 
@@ -1026,11 +1093,8 @@ p{ margin: 0 0 1em; }
   .mosaico{ grid-template-columns: repeat(4, 1fr); grid-auto-rows: 165px; gap: 14px; }
   .mosaico figure .ph{ min-height: 0; }
   .mosaico .m1{ grid-column: span 2; grid-row: span 2; }
-  .mosaico .m2{ grid-column: span 2; }
   .mosaico .m3{ grid-column: span 1; }
   .mosaico .m4{ grid-column: span 1; }
-  .mosaico .m5{ grid-column: span 2; }
-  .mosaico .m6{ grid-column: span 2; }
 }
 
 /* Escritorio */

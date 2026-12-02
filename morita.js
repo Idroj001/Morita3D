@@ -112,6 +112,59 @@
 
   if (window.location.hash) abrirDestino(window.location.hash);
 
+  /* ---------- Taller: carrusel automático de fotos ---------- */
+  var carruel = document.querySelector('.carruel');
+  if (carruel) {
+    var pista = carruel.querySelector('.carruel-pista');
+    var pagina = 0;
+    var pausado = false;
+    var temporizador = null;
+    var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    var totalPaginas = function () {
+      return Math.max(1, Math.round(pista.scrollWidth / pista.clientWidth));
+    };
+
+    var salto = function () {
+      var slide = pista.firstElementChild;
+      if (!slide) return pista.clientWidth;
+      var ancho = slide.getBoundingClientRect().width + (parseFloat(getComputedStyle(pista).columnGap) || 0);
+      var porVista = Math.max(1, Math.round(pista.clientWidth / ancho));
+      return ancho * porVista;
+    };
+
+    var pintar = function () {
+      var tope = Math.max(0, pista.scrollWidth - pista.clientWidth);
+      var x = Math.min(pagina * salto(), tope);
+      pista.style.transform = 'translateX(' + (-x) + 'px)';
+    };
+
+    var siguiente = function () {
+      if (pausado || document.hidden) return;
+      pagina = (pagina + 1) % totalPaginas();
+      pintar();
+    };
+
+    var arrancar = function () {
+      if (temporizador || movimientoReducido.matches) return;
+      temporizador = window.setInterval(siguiente, 5000);
+    };
+
+    carruel.addEventListener('mouseenter', function () { pausado = true; });
+    carruel.addEventListener('mouseleave', function () { pausado = false; });
+    carruel.addEventListener('focusin', function () { pausado = true; });
+    carruel.addEventListener('focusout', function () { pausado = false; });
+    document.addEventListener('visibilitychange', function () { pausado = document.hidden; });
+
+    window.addEventListener('resize', function () {
+      pagina = Math.min(pagina, totalPaginas() - 1);
+      pintar();
+    });
+
+    pintar();
+    arrancar();
+  }
+
   /* ---------- Año del pie ---------- */
   var anio = document.getElementById('anio');
   if (anio) anio.textContent = String(new Date().getFullYear());
