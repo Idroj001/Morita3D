@@ -116,8 +116,11 @@
   var carruel = document.querySelector('.carruel');
   if (carruel) {
     var pista = carruel.querySelector('.carruel-pista');
+    var botonPausa = carruel.querySelector('.carruel-pausa');
     var pagina = 0;
-    var pausado = false;
+    var pausado = false;      /* hover o foco */
+    var detenido = false;     /* botón de pausa */
+    var aLaVista = false;     /* el carrusel está en pantalla */
     var temporizador = null;
     var movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -140,7 +143,7 @@
     };
 
     var siguiente = function () {
-      if (pausado || document.hidden) return;
+      if (pausado || detenido || !aLaVista || document.hidden) return;
       pagina = (pagina + 1) % totalPaginas();
       pintar();
     };
@@ -149,6 +152,26 @@
       if (temporizador || movimientoReducido.matches) return;
       temporizador = window.setInterval(siguiente, 5000);
     };
+
+    /* No mueve fotos que nadie está viendo (batería y WCAG 2.2.2) */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        aLaVista = entradas[0].isIntersecting;
+      }, { threshold: 0.25 }).observe(carruel);
+    } else {
+      aLaVista = true;
+    }
+
+    if (botonPausa) {
+      botonPausa.addEventListener('click', function () {
+        detenido = !detenido;
+        botonPausa.setAttribute('aria-pressed', String(detenido));
+        botonPausa.setAttribute(
+          'aria-label',
+          detenido ? 'Reanudar el carrusel del taller' : 'Pausar el carrusel del taller'
+        );
+      });
+    }
 
     carruel.addEventListener('mouseenter', function () { pausado = true; });
     carruel.addEventListener('mouseleave', function () { pausado = false; });

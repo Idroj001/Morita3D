@@ -69,6 +69,25 @@ body{
   overflow-x: hidden;
 }
 
+/* Saltar al contenido (visible solo con teclado) */
+.salto{
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 200;
+  padding: .7rem 1.1rem;
+  border-radius: 0 0 12px 0;
+  background: var(--morado-oscuro);
+  color: var(--papel);
+  font-weight: 600;
+  text-decoration: none;
+}
+.salto:focus{
+  left: 0;
+  outline: 3px solid var(--lavanda-claro);
+  outline-offset: 2px;
+}
+
 img{ max-width: 100%; display: block; }
 a{ color: inherit; }
 
@@ -133,7 +152,7 @@ p{ margin: 0 0 1em; }
   color: var(--tinta);
 }
 .btn-fantasma:hover{ background: var(--lavanda-tenue); transform: translateY(-2px); }
-.btn-chico{ min-height: 42px; padding: .5rem 1.15rem; font-size: .9rem; }
+.btn-chico{ min-height: 44px; padding: .5rem 1.15rem; font-size: .9rem; }
 .btn-grande{ min-height: 54px; padding: .9rem 2rem; font-size: 1.05rem; }
 
 /* ---------------- Cabecera ---------------- */
@@ -161,12 +180,16 @@ p{ margin: 0 0 1em; }
 .logo{
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   text-decoration: none;
   flex-shrink: 0;
 }
 .logo img{ display: block; width: auto; height: 46px; }
 .nav{ display: flex; align-items: center; gap: .35rem; }
 .nav a{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: .55rem .9rem;
   border-radius: 999px;
   font-size: .95rem;
@@ -374,7 +397,7 @@ p{ margin: 0 0 1em; }
   filter: drop-shadow(0 8px 12px rgba(22,19,26,.16));
 }
 .ph-label{
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -479,6 +502,30 @@ p{ margin: 0 0 1em; }
   opacity: .8;
   box-shadow: 0 1px 2px rgba(22,19,26,.12);
 }
+.carruel-pausa{
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--borde-fuerte);
+  background: rgba(251,246,240,.92);
+  color: var(--morado);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(22,19,26,.14);
+  transition: background-color .2s ease, color .2s ease;
+}
+.carruel-pausa:hover{ background: var(--lavanda-tenue); color: var(--morado-oscuro); }
+.carruel-pausa svg{ width: 18px; height: 18px; fill: currentColor; }
+.carruel-pausa .ico-play{ display: none; }
+.carruel-pausa[aria-pressed="true"] .ico-pausa{ display: none; }
+.carruel-pausa[aria-pressed="true"] .ico-play{ display: block; }
 .carruel-pista{
   position: relative;
   display: flex;
@@ -517,7 +564,7 @@ p{ margin: 0 0 1em; }
   height: clamp(1.5rem, 3vw, 2.1rem);
 }
 .carruel-slide .ph-label{
-  font-size: .58rem;
+  font-size: .7rem;
   letter-spacing: .12em;
 }
 
@@ -600,7 +647,7 @@ p{ margin: 0 0 1em; }
   position: absolute;
   top: 10px;
   left: 10px;
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -618,7 +665,7 @@ p{ margin: 0 0 1em; }
 }
 .producto-chips{ display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
 .producto-chips span{
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -856,6 +903,7 @@ p{ margin: 0 0 1em; }
   display: inline-flex;
   align-items: center;
   gap: .3rem;
+  min-height: 44px;
   font-weight: 600;
   font-size: .88rem;
   color: var(--morado-oscuro);
@@ -986,7 +1034,8 @@ p{ margin: 0 0 1em; }
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  padding: .38rem .9rem;
+  min-height: 44px;
+  padding: .55rem 1rem;
   border: 1px solid rgba(200, 163, 211, .35);
   border-radius: 999px;
   font-size: .82rem;
@@ -1060,6 +1109,30 @@ p{ margin: 0 0 1em; }
   .pie-copy{ grid-column: 1; grid-row: 1; justify-self: start; }
 }
 
+/* ---------------- Barra de pedido en móvil (sustituye al FAB) ---------------- */
+.wa-barra{
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 56px;
+  padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom, 0px));
+  background: var(--wa);
+  color: var(--tinta);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  box-shadow: 0 -8px 24px rgba(22, 19, 26, .16);
+  transition: background-color .2s ease;
+}
+.wa-barra svg{ flex-shrink: 0; }
+.wa-barra:hover{ background: var(--wa-hover); }
+
 /* ---------------- Botón flotante WhatsApp ---------------- */
 .wa-fab{
   position: fixed;
@@ -1105,6 +1178,18 @@ p{ margin: 0 0 1em; }
 }
 
 /* Móvil: menú hamburguesa */
+@media (max-width: 959px){
+  /* Hasta tablet el FAB tapaba botones: lo sustituye la barra fija inferior */
+  .pie{ padding-bottom: calc(clamp(1.1rem, 2.2vw, 1.5rem) + 70px + env(safe-area-inset-bottom, 0px)); }
+  .wa-fab{ display: none; }
+  .wa-barra{ display: flex; }
+
+  /* Chips del catálogo: una fila deslizable en vez de 2-4 filas centradas */
+  .cat-indice{ gap: .45rem; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 2px 2px 6px; }
+  .cat-indice::-webkit-scrollbar{ display: none; }
+  .cat-indice a{ flex: 0 0 auto; scroll-snap-align: start; padding: .5rem 1rem; font-size: .88rem; }
+}
+
 @media (max-width: 760px){
   .menu-btn{ display: flex; }
 
@@ -1134,15 +1219,15 @@ p{ margin: 0 0 1em; }
   .hero-contenido h1,
   .hero-texto h1{ font-size: clamp(2.15rem, 9vw, 3rem); }
   .hero-acciones .btn{ flex: 1 1 100%; }
-  .hero-marco{ max-width: 340px; }
+  .hero-marco{ max-width: 320px; }
+  .hero-logo{ max-width: 300px; }
   .crowd-card{ flex-direction: column; text-align: center; align-items: center; }
   .crowd-glitter{ display: none; }
 
   .grid-catalogo{ grid-template-columns: 1fr; }
   .producto-pie{ flex-wrap: wrap; }
 
-  .cat-indice{ gap: .45rem; }
-  .cat-indice a{ padding: .5rem 1rem; font-size: .88rem; }
+  .producto .ph{ aspect-ratio: 16 / 10; }
 
   .cierre-card .btn{ width: 100%; }
 }
@@ -1163,6 +1248,8 @@ p{ margin: 0 0 1em; }
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+  /* Sin movimiento no hay nada que pausar */
+  .carruel-pausa{ display: none; }
 }
 
 /* Foco visible */
