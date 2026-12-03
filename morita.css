@@ -381,7 +381,7 @@ p{ margin: 0 0 1em; }
   color: var(--morado);
 }
 /* ---------------- Crowdfunding ---------------- */
-.crowdfunding{ padding: .5rem 0 clamp(2.5rem, 6vw, 4rem); }
+.crowdfunding{ padding: clamp(2.5rem, 6vw, 4rem) 0; }
 .crowd-card{
   position: relative;
   display: flex;
