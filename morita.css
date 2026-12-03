@@ -731,7 +731,8 @@ p{ margin: 0 0 1em; }
    normal (3 iguales por fila) para que la sección no se alargue. */
 @media (min-width: 1160px){
   #foto .grid-catalogo,
-  #regalos .grid-catalogo{
+  #regalos .grid-catalogo,
+  #ideas .grid-catalogo{
     grid-template-columns: repeat(4, 1fr);
   }
   .producto-destacado{
